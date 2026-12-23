@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mtapi — Web API pribadi untuk bot-multi</title>
+<meta name="description" content="mtapi adalah Web API Node.js tanpa dependensi untuk bot Telegram multi-fungsi: downloader, AI, tools, game, dan image generator.">
+<style>
+:root{--bg:#0b1020;--card:#121a33;--muted:#9aa7c7;--text:#e8eeff;--a:#6d8cff;--b:#38d9c4;--line:#243054}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1b2a5e 0,transparent 60%),var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--b);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}.logo span{color:var(--b)}
+nav a{margin-left:18px;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--text)}
+.hero{padding:22px 0 46px}.badge{display:inline-block;border:1px solid var(--line);background:#0f1730;color:var(--b);border-radius:999px;padding:4px 12px;font-size:.8rem;margin-bottom:18px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 16px;letter-spacing:-1px}h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.08rem;max-width:640px}
+.btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.94rem}.btn.primary{background:linear-gradient(90deg,var(--a),var(--b));color:#06101f}.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 42px}.card{background:linear-gradient(180deg,#131d3a,#0f1730);border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{margin:0 0 8px;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+section{margin:46px 0}h2{font-size:1.5rem;margin:0 0 14px}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:#0f1730;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;overflow-x:auto;white-space:nowrap}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{color:var(--b);font-weight:600;background:#121c38}tr:last-child td{border-bottom:0}code{background:#1a2547;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:.86em}pre{background:#0d1429;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:.88rem}pre code{background:none;border:0;padding:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">mt<span>api</span></div>
+  <nav><a href="#fitur">Fitur</a><a href="#endpoint">Endpoint</a><a href="#mulai">Mulai</a><a href="https://github.com/menggunakan">GitHub</a></nav>
+</header>
+
+<section class="hero">
+  <div class="badge">Node.js • tanpa dependensi npm • open source</div>
+  <h1>Web API pribadi untuk <em>bot-multi</em>.</h1>
+  <p class="lead">mtapi adalah backend ringan berbahasa Node.js untuk bot Telegram multi-fungsi: downloader YouTube/TikTok/Instagram, AI chat, tools jaringan, game lokal, sampai generator gambar. Dibuat agar bot tidak bergantung pada API pihak lain.</p>
+  <div class="btns">
+    <a class="btn primary" href="#endpoint">Lihat endpoint</a>
+    <a class="btn ghost" href="https://github.com/menggunakan">Lihat di GitHub</a>
+  </div>
+</section>
+
+<div class="grid" id="fitur">
+  <div class="card"><h3>⚡ Tanpa dependensi</h3><p>Cukup Node.js 18+ untuk menjalankan server. Tidak perlu <code>npm install</code> yang berat.</p></div>
+  <div class="card"><h3>🔐 Aman by default</h3><p>Autentikasi API key (query, header, atau Bearer), rate limit per IP, dan proteksi SSRF untuk endpoint yang mengambil URL.</p></div>
+  <div class="card"><h3>🧩 Response konsisten</h3><p>Semua endpoint sukses membalas <code>{ status, creator, result }</code> dan error membalas <code>{ status:false, message }</code>.</p></div>
+  <div class="card"><h3>🤖 Siap untuk bot</h3><p>Bentuk respons sudah disesuaikan dengan bot-multi: downloader, AI dengan memori sesi, game, tools, dan kartu gambar.</p></div>
+</div>
+
+<section id="endpoint">
+  <h2>Endpoint utama</h2>
+  <p class="muted">Autentikasi lewat <code>?apikey=</code>, header <code>x-api-key</code>, atau <code>Authorization: Bearer</code>. <code>/health</code> dan <code>/docs</code> terbuka untuk umum.</p>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Fungsi</th><th>Sumber</th></tr></thead>
+    <tbody>
+      <tr><td><code>/health</code></td><td>Status server</td><td>lokal</td></tr>
+      <tr><td><code>/docs</code></td><td>Dokumentasi HTML</td><td>lokal</td></tr>
+      <tr><td><code>/download/ytmp3</code></td><td>Audio YouTube</td><td>yt-dlp</td></tr>
+      <tr><td><code>/download/ytmp4</code></td><td>Video YouTube ≤720p</td><td>yt-dlp</td></tr>
+      <tr><td><code>/download/tiktok</code></td><td>Video / slide TikTok</td><td>tikwm</td></tr>
+      <tr><td><code>/download/instagram</code></td><td>Media Instagram publik</td><td>yt-dlp</td></tr>
+      <tr><td><code>/ai/gemini</code></td><td>Chat AI dengan memori sesi</td><td>Gemini / OpenRouter / pollinations</td></tr>
+      <tr><td><code>/search/github</code></td><td>Cari repository GitHub</td><td>api.github.com</td></tr>
+      <tr><td><code>/search/youtube</code></td><td>Cari video YouTube</td><td>YouTube Data API / yt-dlp</td></tr>
+      <tr><td><code>/games/pilihanganda</code></td><td>Kuis pilihan ganda</td><td>bank soal lokal</td></tr>
+      <tr><td><code>/games/susunkata</code></td><td>Susun kata</td><td>bank soal lokal</td></tr>
+      <tr><td><code>/osint/ip</code></td><td>Info alamat IP</td><td>ipwho.is / ip-api.com</td></tr>
+      <tr><td><code>/canvas/fakedev</code></td><td>Kartu profil gaya IDE</td><td>Python + Pillow</td></tr>
+      <tr><td><code>/canvas/fakecall</code></td><td>Kartu panggilan masuk</td><td>Python + Pillow</td></tr>
+      <tr><td><code>/image/blur</code></td><td>Blur gambar</td><td>Python + Pillow</td></tr>
+      <tr><td><code>/tools/operator</code></td><td>Deteksi operator nomor HP</td><td>lokal</td></tr>
+      <tr><td><code>/tools/shortlink</code></td><td>Perpendek URL</td><td>v.gd</td></tr>
+      <tr><td><code>/tools/ssweb</code></td><td>Screenshot halaman web</td><td>thum.io</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="mulai">
+  <h2>Mulai cepat</h2>
+  <div class="two">
+    <div>
+      <h3>1. Jalankan server</h3>
+<pre><code>cd web-api
+bash mulai.sh
+# atau: node server.js</code></pre>
+      <p class="muted">Server membaca <code>API_KEY</code> dari <code>.env</code> dan memakai <code>SERVER_PORT</code> bila tersedia.</p>
+    </div>
+    <div>
+      <h3>2. Contoh request</h3>
+<pre><code>curl "http://127.0.0.1:3000/health"
+curl -H "x-api-key: kunci" \
+  "http://127.0.0.1:3000/ai/gemini?text=halo"</code></pre>
+      <p class="muted">Respons sukses selalu punya <code>status: true</code> dan <code>result</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Tentang proyek</h2>
+  <p class="muted">mtapi dikembangkan sebagai proyek pribadi non-komersial untuk kebutuhan bot Telegram <strong>bot-multi</strong>. Kode server berfokus pada kesederhanaan: satu proses Node.js, konfigurasi lewat environment, serta pemisahan jelas antara endpoint yang sudah berjalan dan yang masih direncanakan.</p>
+</section>
+
+<footer>
+  <span>© 2026 mtapi — proyek pribadi non-komersial.</span>
+  <span>Dibuat dengan Node.js.</span>
+</footer>
+</div>
+</body>
+</html>
